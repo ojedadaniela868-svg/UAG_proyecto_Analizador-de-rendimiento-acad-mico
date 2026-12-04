@@ -7,7 +7,7 @@ void configurar_ponderaciones(Materia *mat) {
     if (mat == NULL) return;
 
     do {
-        printf("\\nPonderacion de examenes (0 a 100): ");
+        printf("\nPonderacion de examenes (0 a 100): ");
         scanf("%f", &examenes);
         printf("Ponderacion de tareas (0 a 100): ");
         scanf("%f", &tareas);
@@ -17,7 +17,7 @@ void configurar_ponderaciones(Materia *mat) {
         if (examenes < 0 || tareas < 0 || proyectos < 0 ||
             examenes > 100 || tareas > 100 || proyectos > 100 ||
             examenes + tareas + proyectos != 100.0f) {
-            printf("Error: las ponderaciones deben sumar exactamente 100. Intente de nuevo.\\n");
+            printf("Error: las ponderaciones deben sumar exactamente 100. Intente de nuevo.\n");
         }
     } while (examenes < 0 || tareas < 0 || proyectos < 0 ||
              examenes > 100 || tareas > 100 || proyectos > 100 ||
@@ -27,7 +27,7 @@ void configurar_ponderaciones(Materia *mat) {
     mat->ponderacion_tareas = tareas;
     mat->ponderacion_proyectos = proyectos;
 
-    printf("[SUCCESS] Ponderaciones actualizadas.\\n");
+    printf("[SUCCESS] Ponderaciones actualizadas.\n");
 }
 
 float calcular_promedio_provisional(Estudiante *est, Materia *mat) {
@@ -63,25 +63,26 @@ float calcular_promedio_provisional(Estudiante *est, Materia *mat) {
 
     if (peso_utilizado == 0.0f) return 0.0f;
 
-    /* Se expresa sobre los criterios que ya tienen calificaciones. */
     return resultado * 100.0f / peso_utilizado;
 }
 
 void calcular_promedio_con_criterios(const Materia *mat) {
     if (mat == NULL) return;
 
-    printf("\\nCriterios de evaluacion de %s:\\n", mat->nombre);
-    printf("Examenes: %.2f%%\\n", mat->ponderacion_examenes);
-    printf("Tareas: %.2f%%\\n", mat->ponderacion_tareas);
-    printf("Proyectos: %.2f%%\\n", mat->ponderacion_proyectos);
-    printf("El promedio se calcula aplicando estos porcentajes a cada categoria.\\n");
+    printf("\n----------------------------------------\n");
+    printf("   CRITERIOS DE EVALUACION: %s\n", mat->nombre);
+    printf("----------------------------------------\n");
+    printf("  Examenes  : %.2f%%\n", mat->ponderacion_examenes);
+    printf("  Tareas    : %.2f%%\n", mat->ponderacion_tareas);
+    printf("  Proyectos : %.2f%%\n", mat->ponderacion_proyectos);
+    printf("----------------------------------------\n");
 }
 
 void modificar_calificacion_manual(Estudiante *est, int id_actividad, float nueva_nota) {
     int i;
 
     if (est == NULL || nueva_nota < 0 || nueva_nota > 100) {
-        printf("Error: estudiante no valido o calificacion fuera del rango 0-100.\\n");
+        printf("Error: estudiante no valido o calificacion fuera del rango 0-100.\n");
         return;
     }
 
@@ -90,10 +91,10 @@ void modificar_calificacion_manual(Estudiante *est, int id_actividad, float nuev
             est->actividades[i].calificacion = nueva_nota;
             est->actividades[i].evaluada = 1;
             est->actividades[i].pendiente = 0;
-            printf("[SUCCESS] Calificacion modificada.\\n");
+            printf("[SUCCESS] Calificacion modificada.\n");
             return;
         }
     }
 
-    printf("No se encontro una actividad con ese identificador.\\n");
+    printf("No se encontro una actividad con ese identificador.\n");
 }

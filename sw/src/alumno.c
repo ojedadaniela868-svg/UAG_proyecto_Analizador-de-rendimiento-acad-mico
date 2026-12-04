@@ -12,7 +12,9 @@ float simular_calificacion(const Materia *mat, float nota_deseada) {
     pesos[2] = mat->ponderacion_tareas;
     pesos[3] = mat->ponderacion_proyectos;
 
-    printf("\\nPara simular correctamente, primero capture el promedio actual de cada categoria evaluada.\\n");
+    printf("\
+Para simular correctamente, primero capture el promedio actual de cada categoria evaluada.\
+");
     printf("Promedio actual de examenes (si aun no hay, escriba -1): ");
     scanf("%f", &calificaciones[1]);
     printf("Promedio actual de tareas (si aun no hay, escriba -1): ");
@@ -29,17 +31,21 @@ float simular_calificacion(const Materia *mat, float nota_deseada) {
 
     peso_restante = 100.0f - peso_calificado;
     if (peso_restante <= 0.0f) {
-        printf("No quedan ponderaciones disponibles para nuevas calificaciones.\\n");
+        printf("No quedan ponderaciones disponibles para nuevas calificaciones.\
+");
         return 0.0f;
     }
 
     requerido = (nota_deseada - acumulado) * 100.0f / peso_restante;
-    printf("Promedio necesario en el porcentaje restante: %.2f\\n", requerido);
+    printf("Promedio necesario en el porcentaje restante: %.2f\
+", requerido);
 
     if (requerido > 100.0f)
-        printf("La meta no es alcanzable con las ponderaciones restantes.\\n");
+        printf("La meta no es alcanzable con las ponderaciones restantes.\
+");
     else if (requerido < 0.0f)
-        printf("La meta ya fue alcanzada con las calificaciones actuales.\\n");
+        printf("La meta ya fue alcanzada con las calificaciones actuales.\
+");
 
     return requerido;
 }
@@ -47,12 +53,17 @@ float simular_calificacion(const Materia *mat, float nota_deseada) {
 void mostrar_metadatos_tarea(const Actividad *act) {
     if (act == NULL) return;
 
-    printf("\\nActividad: %s\\n", act->nombre);
-    printf("Fecha limite de entrega: %s\\n", act->fecha_limite);
+    printf("\
+Actividad: %s\
+", act->nombre);
+    printf("Fecha limite de entrega: %s\
+", act->fecha_limite);
     if (act->evaluada)
-        printf("Estado: Calificada (%.2f)\\n", act->calificacion);
+        printf("Estado: Calificada (%.2f)\
+", act->calificacion);
     else
-        printf("Estado: Pendiente por calificar\\n");
+        printf("Estado: Pendiente por calificar\
+");
 }
 
 float calcular_calificacion_final_rd(const Estudiante *est, const Materia *mat) {

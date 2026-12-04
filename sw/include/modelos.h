@@ -36,7 +36,8 @@ typedef struct {
 typedef struct {
     char nombre[30];
     char materia[50];
-    char docente[50];
+    char docente[60];
+    int id_docente;
     char periodo[30];
     Estudiante estudiantes[MAX_ESTUDIANTES];
     int total_estudiantes;
